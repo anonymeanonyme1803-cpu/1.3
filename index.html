@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="fr" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projet Alliages d'Aluminium</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Lora:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+
+    .header-font {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .body-font {
+      font-family: 'Lora', serif;
+    }
+
+    .gear-bg {
+      position: relative;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+      overflow: hidden;
+    }
+
+    .gear-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,10 L54,20 L65,18 L63,29 L73,33 L68,43 L78,50 L68,57 L73,67 L63,71 L65,82 L54,80 L50,90 L46,80 L35,82 L37,71 L27,67 L32,57 L22,50 L32,43 L27,33 L37,29 L35,18 L46,20 Z M50,35 A15,15 0 1,1 50,65 A15,15 0 1,1 50,35" fill="%23cbd5e0" opacity="0.15"/></svg>'),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,10 L54,20 L65,18 L63,29 L73,33 L68,43 L78,50 L68,57 L73,67 L63,71 L65,82 L54,80 L50,90 L46,80 L35,82 L37,71 L27,67 L32,57 L22,50 L32,43 L27,33 L37,29 L35,18 L46,20 Z M50,35 A15,15 0 1,1 50,65 A15,15 0 1,1 50,35" fill="%23a0aec0" opacity="0.1"/></svg>'),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,10 L54,20 L65,18 L63,29 L73,33 L68,43 L78,50 L68,57 L73,67 L63,71 L65,82 L54,80 L50,90 L46,80 L35,82 L37,71 L27,67 L32,57 L22,50 L32,43 L27,33 L37,29 L35,18 L46,20 Z M50,35 A15,15 0 1,1 50,65 A15,15 0 1,1 50,35" fill="%23cbd5e0" opacity="0.12"/></svg>');
+      background-size: 300px 300px, 200px 200px, 250px 250px;
+      background-position: 10% 20%, 80% 60%, 50% 80%;
+      background-repeat: no-repeat;
+      filter: blur(3px);
+      pointer-events: none;
+    }
+
+    .card-shadow {
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .experiment-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .experiment-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 70px rgba(255, 140, 0, 0.3);
+    }
+
+    .metal-badge {
+      animation: fadeInUp 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .metal-badge:nth-child(1) { animation-delay: 0.1s; }
+    .metal-badge:nth-child(2) { animation-delay: 0.2s; }
+    .metal-badge:nth-child(3) { animation-delay: 0.3s; }
+    .metal-badge:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-title {
+      animation: slideInDown 0.8s ease;
+    }
+
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full body-font">
+  <div class="w-full h-full overflow-auto gear-bg">
+   <div class="min-h-full w-full py-16 px-6 relative z-10">
+    <div class="max-w-5xl mx-auto"><!-- Hero Section -->
+     <div class="text-center mb-16">
+      <h1 id="main-title" class="header-font text-6xl font-bold text-gray-800 mb-4 hero-title">Étude des Alliages d'Aluminium</h1>
+      <p id="subtitle" class="text-2xl text-gray-700 mb-8">Analyse chimique et mécanique des alliages d'aluminium</p><!-- Project Info Card -->
+      <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-8 card-shadow max-w-3xl mx-auto mb-12 border border-gray-300">
+       <div class="grid md:grid-cols-2 gap-6">
+        <div class="text-left">
+         <h3 class="header-font text-sm font-semibold text-blue-600 uppercase tracking-wider mb-3">Équipe du projet</h3>
+         <ul class="space-y-2">
+          <li class="flex items-center text-gray-700"><span class="text-2xl mr-3"> </span> <span>Dussaud Kalvin</span></li>
+          <li class="flex items-center text-gray-700"><span class="text-2xl mr-3"> </span> <span>Svete Gaëtan</span></li>
+          <li class="flex items-center text-gray-700"><span class="text-2xl mr-3"> </span> <span>Vasseur Victor</span></li>
+         </ul>
+        </div>
+        <div class="text-left">
+         <h3 class="header-font text-sm font-semibold text-blue-600 uppercase tracking-wider mb-3">Informations</h3>
+         <div class="space-y-2">
+          <p class="flex items-center text-gray-700"><span class="text-2xl mr-3"> </span> <span><strong>Prof :</strong> Isabelle Périchaud</span></p>
+          <p class="flex items-center text-gray-700"><span class="text-2xl mr-3"> </span> <span><strong>Période :</strong> 25 nov. - 15 janv.</span></p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Metals Studied -->
+      <div class="mb-12">
+       <h3 class="header-font text-xl font-semibold text-gray-800 mb-6">Métaux étudiés dans les alliages</h3>
+       <div class="flex flex-wrap justify-center gap-4">
+        <div class="metal-badge bg-white/90 backdrop-blur-md text-blue-700 px-6 py-3 rounded-full text-lg font-semibold border-2 border-blue-400">
+           Nickel (Ni)
+        </div>
+        <div class="metal-badge bg-white/90 backdrop-blur-md text-blue-700 px-6 py-3 rounded-full text-lg font-semibold border-2 border-blue-400">
+           Magnésium (Mg)
+        </div>
+        <div class="metal-badge bg-white/90 backdrop-blur-md text-blue-700 px-6 py-3 rounded-full text-lg font-semibold border-2 border-blue-400">
+          Cuivre (Cu)
+        </div>
+        <div class="metal-badge bg-white/90 backdrop-blur-md text-blue-700 px-6 py-3 rounded-full text-lg font-semibold border-2 border-blue-400">
+          Zinc (Zn)
+        </div>
+       </div>
+      </div>
+     </div><!-- Main Content -->
+     <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-10 card-shadow mb-12 border border-gray-300">
+      <h2 id="intro-title" class="header-font text-3xl font-bold text-gray-800 mb-6">À propos du projet</h2>
+      <p id="intro-text" class="text-lg text-gray-700 leading-relaxed mb-6">Ce projet vise à étudier en profondeur la composition et la concentratrion des alliages d'aluminium en métaux purs. À travers des analyses chimiques et mecaniques, nous allons pouvoir classer leur utilité dans diverses applications industrielles.</p>
+      <p class="text-lg text-gray-700 leading-relaxed">Les alliages d'aluminium sont essentiels dans de nombreux domaines. Comprendre leur composition exacte permet d'optimiser leur usage et d'assurer leur qualité.</p>
+     </div><!-- Experiments Section -->
+     <div class="mb-12">
+      <h2 id="experiment-title" class="header-font text-4xl font-bold text-gray-800 text-center mb-10">Nos Expériences</h2>
+      <div class="grid md:grid-cols-2 gap-8"><!-- Chemical Experiment -->
+       <div id="chemical-card" class="experiment-card bg-white/95 rounded-3xl p-8 card-shadow border border-gray-300 cursor-pointer relative">
+        <div class="absolute top-4 right-4 text-2xl opacity-60">
+         🔗
+        </div>
+        <div class="text-center mb-6">
+         <div class="text-6xl mb-4">
+          🧪
+         </div>
+         <h3 class="header-font text-2xl font-bold text-blue-600 mb-3">Expérience Chimique</h3>
+        </div>
+        <p class="text-gray-700 leading-relaxed text-center mb-4">Analyse chimique des alliages pour déterminer la concentration exacte de chaque métal pur présent dans la composition.</p>
+        <div class="bg-blue-50 rounded-2xl p-4 mt-4 border border-blue-200">
+         <p class="text-sm text-blue-800 font-semibold text-center">Méthodes : Spectroscopie d'Absortion Atomiques</p>
+        </div>
+       </div><!-- Mechanical Experiment -->
+       <div id="mechanical-card" class="experiment-card bg-white/95 rounded-3xl p-8 card-shadow border border-gray-300 cursor-pointer relative">
+        <div class="absolute top-4 right-4 text-2xl opacity-60">
+         🔗
+        </div>
+        <div class="text-center mb-6">
+         <div class="text-6xl mb-4">
+          ⚙️
+         </div>
+         <h3 class="header-font text-2xl font-bold text-blue-600 mb-3">Expérience Mécanique</h3>
+        </div>
+        <p class="text-gray-700 leading-relaxed text-center mb-4">Tests mécaniques pour évaluer les propriétés physiques des alliages.</p>
+        <div class="bg-blue-50 rounded-2xl p-4 mt-4 border border-blue-200">
+         <p class="text-sm text-blue-800 font-semibold text-center">Méthodes : Traction, dureté et déformation</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Objective -->
+     <div id="objective-card" class="bg-white/90 backdrop-blur-md border-2 border-blue-300 rounded-3xl p-8 text-center cursor-pointer relative transition-all duration-300 hover:shadow-2xl hover:scale-105">
+      <div class="absolute top-4 right-4 text-2xl opacity-60">
+       🔗
+      </div>
+      <h3 class="header-font text-2xl font-bold text-blue-700 mb-4">🎯 Objectif Final</h3>
+      <p class="text-lg text-gray-700 leading-relaxed">Déterminer avec précision les concentration en métaux purs (Ni, Mg, Cu, Zn) dans les alliages d'aluminium etudié et établir une classification selon leur utilité et leurs applications potentielles.</p>
+     </div>
+    </div>
+   </div><!-- Logo Banner at bottom -->
+   <div class="w-full bg-blue-600 py-6 px-6 mt-auto">
+    <div class="max-w-5xl mx-auto flex justify-center items-center gap-12">
+     <div class="logo-container"><img src="amu-logo.png" alt="AMU Logo" class="h-24 w-auto object-contain" onerror="this.style.display='none'; this.alt='Logo AMU non trouvé';">
+     </div>
+     <div class="logo-container"><img src="mp-logo.png" alt="MP Logo" class="h-24 w-auto object-contain" onerror="this.style.display='none'; this.alt='Logo MP non trouvé';">
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // ===== PLACEZ VOS LIENS ICI =====
+    const CHEMICAL_LINK = "https://www.youtube.com/";  // Lien pour l'expérience chimique
+    const MECHANICAL_LINK = ""; // Lien pour l'expérience mécanique
+    const OBJECTIVE_LINK = "";  // Lien pour l'objectif final
+    // ================================
+
+    const defaultConfig = {
+      main_title: "Étude des Alliages d'Aluminium",
+      subtitle: "Analyse chimique et mécanique des métaux",
+      intro_text: "Ce projet vise à étudier en profondeur la composition des alliages d'aluminium et leur concentration en métaux purs. À travers des analyses rigoureuses, nous déterminerons les propriétés de ces alliages afin de pouvoir classer leur utilité dans diverses applications industrielles.",
+      experiment_title: "Nos Expériences",
+      background_color: "#f5f7fa",
+      card_color: "#ffffff",
+      text_color: "#1f2937",
+      accent_color: "#2563eb",
+      font_family: "Montserrat",
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      const mainTitle = document.getElementById('main-title');
+      const subtitle = document.getElementById('subtitle');
+      const introText = document.getElementById('intro-text');
+      const experimentTitle = document.getElementById('experiment-title');
+
+      if (mainTitle) mainTitle.textContent = config.main_title || defaultConfig.main_title;
+      if (subtitle) subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+      if (introText) introText.textContent = config.intro_text || defaultConfig.intro_text;
+      if (experimentTitle) experimentTitle.textContent = config.experiment_title || defaultConfig.experiment_title;
+
+      // Apply colors
+      const gearBg = document.querySelector('.gear-bg');
+      if (gearBg && config.background_color) {
+        gearBg.style.background = `linear-gradient(135deg, ${config.background_color} 0%, #e8ecf1 100%)`;
+      }
+
+      // Apply fonts
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      const baseFontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      
+      if (mainTitle) mainTitle.style.fontSize = `${baseSize * 3.75}px`;
+      if (subtitle) subtitle.style.fontSize = `${baseSize * 1.5}px`;
+      if (introText) introText.style.fontSize = `${baseSize * 1.125}px`;
+      if (experimentTitle) experimentTitle.style.fontSize = `${baseSize * 2.5}px`;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.card_color || defaultConfig.card_color,
+            set: (value) => {
+              config.card_color = value;
+              window.elementSdk.setConfig({ card_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["main_title", config.main_title || defaultConfig.main_title],
+        ["subtitle", config.subtitle || defaultConfig.subtitle],
+        ["intro_text", config.intro_text || defaultConfig.intro_text],
+        ["experiment_title", config.experiment_title || defaultConfig.experiment_title]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Gestionnaires de clics pour les liens
+    document.getElementById('chemical-card').addEventListener('click', function() {
+      if (CHEMICAL_LINK) {
+        window.open(CHEMICAL_LINK, '_blank', 'noopener,noreferrer');
+      }
+    });
+
+    document.getElementById('mechanical-card').addEventListener('click', function() {
+      if (MECHANICAL_LINK) {
+        window.open(MECHANICAL_LINK, '_blank', 'noopener,noreferrer');
+      }
+    });
+
+    document.getElementById('objective-card').addEventListener('click', function() {
+      if (OBJECTIVE_LINK) {
+        window.open(OBJECTIVE_LINK, '_blank', 'noopener,noreferrer');
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bc64d2d173413f4',t:'MTc2ODE1NDI5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
